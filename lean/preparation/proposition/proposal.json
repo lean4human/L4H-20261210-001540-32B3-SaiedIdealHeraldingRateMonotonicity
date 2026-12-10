@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input photons are perfectly indistinguishable. The interferometer is an $n\\times n$ unitary with every first-row entry equal to $1/\\sqrt{n}$, as in Theorem III.5. The discrete Fourier transform gives such a unitary for every $n>2$. The sequence is specified by the common value in Eq. (III.9).",
+      "id": "ideal_setup",
+      "lean_fragment": "noncomputable def saiedIdealHeraldingRate (n : ℕ) : ℝ :=\n  (saiedIdealHeraldingRateRat n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h_n(0)$ be the ideal heralding probability of the $n$-photon distillation protocol, given for integers $n>2$ by Eq. (III.9) of the paper.\n\n$$h_n(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!}.$$",
+      "id": "eq_iii_9",
+      "lean_fragment": "def saiedIdealHeraldingRateRat (n : ℕ) : ℚ :=\n  ((-1 : ℚ) / (n : ℚ)) ^ (n - 1) * ((n - 1).factorial : ℚ) *\n    ∑ t ∈ Finset.range n, ((n : ℚ) - (t : ℚ)) * (-(n : ℚ)) ^ t / (t.factorial : ℚ)\n\nnoncomputable def saiedIdealHeraldingRate (n : ℕ) : ℝ :=\n  (saiedIdealHeraldingRateRat n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $h_{n+1}(0)<h_n(0)$ for every integer $n\\ge 5$ and that $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$.",
+      "id": "strict_decrease",
+      "lean_fragment": "  (∀ n : ℕ, 5 ≤ n → saiedIdealHeraldingRate (n + 1) < saiedIdealHeraldingRate n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $h_{n+1}(0)<h_n(0)$ for every integer $n\\ge 5$ and that $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$.",
+      "id": "quarter_limit",
+      "lean_fragment": "    Filter.Tendsto saiedIdealHeraldingRate Filter.atTop (𝓝 (1 / 4 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the common ideal rate as the rational finite sum in Eq. (III.9), cast to the reals. It asks for a strict adjacent comparison for every natural size from five and convergence to one quarter.",
+      "credit": "Saied, Marshall, Anand, and Rieffel posed Conjecture III.7. Their Theorem III.5 gives the formula and the limit, following Vaclav Kotesovec for the limit. The fixed TrureTuring result supplies a Lean proof of both conjuncts.",
+      "motivation": "The ideal heralding rate determines the expected input cost of obtaining one heralded output photon. The quarter limit gives the asymptotic rate, and strict decrease gives a lower bound on the success probability at each finite size from five onward.",
+      "statement": "Let $h_n(0)$ be the ideal heralding probability of the $n$-photon distillation protocol, given for integers $n>2$ by Eq. (III.9) of the paper.\n\n$$h_n(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!}.$$\n\nProve that $h_{n+1}(0)<h_n(0)$ for every integer $n\\ge 5$ and that $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$.",
+      "title": "Saied–Marshall–Anand–Rieffel Conjecture III.7 on the ideal heralding rate"
+    },
+    "zh": {
+      "contribution": "目标把公式 (III.9) 的有理有限和转为实数数列，要求所有从五开始的自然数尺寸都满足相邻项严格递减，并要求数列收敛到四分之一。",
+      "credit": "Saied、Marshall、Anand 和 Rieffel 提出猜想 III.7。他们的定理 III.5 给出有限和与极限，极限的论证沿用 Vaclav Kotesovec 的结果。固定的 TrureTuring 声明提供两个合取项的 Lean 证明。",
+      "motivation": "理想预示成功率决定每获得一个预示输出光子所需的期望输入成本。极限为四分之一，严格递减进一步给出从五光子开始的每个有限尺寸的成功率下界。",
+      "statement": "设 $h_n(0)$ 为 $n$ 光子蒸馏协议的理想预示成功率。对每个整数 $n>2$，论文公式 (III.9) 给出\n\n$$h_n(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!}.$$\n\n证明对每个整数 $n\\ge 5$ 都有 $h_{n+1}(0)<h_n(0)$，且 $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$。",
+      "title": "Saied、Marshall、Anand 和 Rieffel 关于理想预示成功率的猜想 III.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-001540-32B3-SaiedIdealHeraldingRateMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The physical formula starts at n=3 and the adjacent inequalities start at n=5. The total definition at earlier indices has no effect on a limit at infinity.",
+    "correspondence": {
+      "conclusion": "The two conjuncts require strict decrease at every adjacent index from n=5 and convergence as n tends to infinity to one quarter.",
+      "correspondence": "The natural indices give the source terms where the paper uses the formula. The comparison premise and the eventual tail of the limit stay within that range.",
+      "definitions": "The real sequence is defined by casting the rational finite sum with the factors, natural exponents, and factorials specified in Eq. (III.9).",
+      "hypotheses": "The physical rate is for perfectly indistinguishable inputs and a first row with entries 1/sqrt(n) at each size n>2. Theorem III.5(1) identifies the common sequence.",
+      "reviewer": "site-review-Wsfmreum6fiBlxTdGdnUjfjlFikqa6qF8JFFP0_XMfY",
+      "scope": "The target formalizes Conjecture III.7 in the strict reading recorded for Issue #16743. The finer numerical asymptotic and finite-error bounds are separate questions.",
+      "source_statement": "Section III.B, p. 14 states Conjecture III.7 about the ideal sequence of Eq. (III.9) from n=5. Theorem III.5(2) gives the limit."
+    },
+    "dependencies": "The paper supplies Theorem III.5, Eq. (III.9), and the Appendix B.1.b limit attribution. The frozen target imports Mathlib and uses its arithmetic, sums, and filters.",
+    "domains": "The paper uses integer photon numbers n>2. Lean uses a natural index, rational arithmetic for the finite sum, and real values for the order and limit.",
+    "nonvacuity": "There are admissible normalized Fourier matrices for every n>2, and the order premise includes all natural sizes beginning at five.",
+    "preparer": "site-publication-4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
+    "reviewer": "site-review-Wsfmreum6fiBlxTdGdnUjfjlFikqa6qF8JFFP0_XMfY",
+    "source_sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2",
+    "target_digest": "8582f35fd5de3d585649f14165dc659a55c767448a3e4f94da8b550235ad9df0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason Saied",
+      "Jeffrey Marshall",
+      "Namit Anand",
+      "Eleanor G. Rieffel"
+    ],
+    "locator": "Section III.B, PDF p. 14, Conjecture III.7 and Theorem III.5, Eq. (III.9).",
+    "path": "README.md",
+    "prior_credit": "Saied, Marshall, Anand, and Rieffel posed Conjecture III.7. Their Theorem III.5(2) establishes the limit, adapting Vaclav Kotesovec’s argument in Appendix B.1.b. The fixed TrureTuring declaration proves the strict adjacent inequalities from n = 5 and the limit.",
+    "revision": "4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
+    "sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2"
+  },
+  "source_digest": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2",
+  "sources": {
+    "README.md": {
+      "sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef saiedIdealHeraldingRateRat (n : ℕ) : ℚ :=\n  ((-1 : ℚ) / (n : ℚ)) ^ (n - 1) * ((n - 1).factorial : ℚ) *\n    ∑ t ∈ Finset.range n, ((n : ℚ) - (t : ℚ)) * (-(n : ℚ)) ^ t / (t.factorial : ℚ)\n\nnoncomputable def saiedIdealHeraldingRate (n : ℕ) : ℝ :=\n  (saiedIdealHeraldingRateRat n : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 5 ≤ n → saiedIdealHeraldingRate (n + 1) < saiedIdealHeraldingRate n) ∧\n    Filter.Tendsto saiedIdealHeraldingRate Filter.atTop (𝓝 (1 / 4 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "8582f35fd5de3d585649f14165dc659a55c767448a3e4f94da8b550235ad9df0"
+  },
+  "target_id": "proposition"
+}

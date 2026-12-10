@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The physical rate formula starts at n=3. The total Lean definition also has earlier values. Both target claims concern the tail where the physical identification holds.",
+      "clause": "ideal_setup",
+      "conclusion": "The Lean fragment casts the common rational rate to a real number for each natural size. Both target claims apply to this sequence.",
+      "definitions": "The zero in the rate denotes perfectly indistinguishable photons, with one photon per input mode in Appendix B.1.a. The n by n matrix has first-row entries equal to one divided by the square root of n.",
+      "dependencies": "The reduction to a scalar uses Theorem III.5(1) and its Appendix B.1.a derivation for a flat first row. The Lean fragment gives the real cast of that scalar.",
+      "hypotheses": "The first-row normalization and error-free input are the setting of Theorem III.5 and Appendix B.1.a. Their common rate is built into the frozen scalar definition.",
+      "nonvacuity": "The normalized discrete Fourier matrix has a constant first row of the required value and gives an admissible example for every integer n>2.",
+      "quantifiers": "For each integer size n>2 the physical setting allows every unitary with the specified constant first row. The scalar value depends only on n.",
+      "scope_and_credit": "The paper authors establish the common rate for this ideal setting. The target uses their reduction from optical data to a numerical sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summand at t=0 uses 0!=1. The last summand at t=n−1 has factor n−t=1. In the physical range n−1 is a positive natural exponent.",
+      "clause": "eq_iii_9",
+      "conclusion": "The real cast of the rational expression equals Eq. (III.9), including the exponent n−1, the outer factorial, and the final summand t=n−1.",
+      "definitions": "The outside factors are the (n−1)-st power of negative one over n and the factorial of n−1. Each summand multiplies n−t by the t-th power of negative n and divides by t factorial. The resulting rational rate is cast to the reals.",
+      "dependencies": "Theorem III.5(1) and Appendix B.1.a (B.19) give the expression. The Lean definition uses Mathlib rational arithmetic, natural factorials, finite sums, and the real cast.",
+      "hypotheses": "For n>2, both n and every factorial denominator are nonzero. The finite range gives t<n, so the rational subtraction agrees with the integer value of n−t.",
+      "nonvacuity": "For each size starting at n=3 the sum has n terms with nonzero denominators. The paper lists h_3(0)=1/3 as its first physical value.",
+      "quantifiers": "For every integer n>2, the summation index t runs over 0 through n−1 inclusive. Finset.range n selects precisely those natural numbers.",
+      "scope_and_credit": "The finite-sum identification belongs to the paper authors. The frozen definition instantiates their Eq. (III.9) on the natural index set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required comparison is h_6(0)<h_5(0). The paper gives h_4(0)=1/4 and h_5(0)≈0.264, so the comparison at n=4 would go in the opposite direction.",
+      "clause": "strict_decrease",
+      "conclusion": "The target asserts h_{n+1}(0)<h_n(0) for every n≥5. It conjoins these strict adjacent inequalities with the quarter limit.",
+      "definitions": "The two neighboring terms are the real values of the Eq. (III.9) sequence at n+1 and n, with the successor term on the left.",
+      "dependencies": "The TrureTuring archive records the strict reading of monotonically decreases in Issue #16743. The frozen comparison uses the real cast of Eq. (III.9).",
+      "hypotheses": "The premise is 5 ≤ n. Both n and n+1 then exceed two and have the ideal rate calculated in Theorem III.5(1).",
+      "nonvacuity": "The premise includes n=5 and an unbounded set of subsequent sizes. The normalized Fourier example and the finite sum give a rate at every such index.",
+      "quantifiers": "Every integer n≥5 in the prose corresponds to a natural n satisfying 5 ≤ n in Lean. The comparison is required at each such index.",
+      "scope_and_credit": "Saied, Marshall, Anand, and Rieffel posed Conjecture III.7. Figure 4 gives numerical support. The fixed TrureTuring result supplies the strict Lean conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values at n=0, 1, and 2 lie in a finite initial segment. The comparison premise starts at n=5, and the limit uses natural atTop.",
+      "clause": "quarter_limit",
+      "conclusion": "The second conjunct is convergence to the real number 1/4. The source conclusion and the Lean neighborhood value therefore give the same limit.",
+      "definitions": "Filter.Tendsto uses the same real-valued rate as the adjacent comparison. The target filter is the real neighborhood filter at 1/4.",
+      "dependencies": "Theorem III.5(2) states the limit. Appendix B.1.b (B.24)–(B.30) adapts the Kotesovec calculation. Lean uses the standard real topology and natural atTop filter.",
+      "hypotheses": "The paper identifies the real rate by Eq. (III.9) for n>2. Agreement on this eventual tail is enough for the same limit of the Lean sequence.",
+      "nonvacuity": "The natural index set is unbounded and its atTop filter is nontrivial. Fourier matrices realize the physical rate for arbitrarily large sizes.",
+      "quantifiers": "The index tends to infinity through natural sizes. Filter.atTop expresses that each neighborhood of the limiting value contains every term from some size onward.",
+      "scope_and_credit": "The authors prove the quarter limit with credit to Vaclav Kotesovec. The fixed TrureTuring declaration proves this limit and strict decrease in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "661522d88540d1dd83e87412732864b223aeb49c234796aac9ac9d452570f93c",
+  "repository": "lean4human/L4H-20261210-001540-32B3-SaiedIdealHeraldingRateMonotonicity",
+  "reviewer_operation": "site-review-Wsfmreum6fiBlxTdGdnUjfjlFikqa6qF8JFFP0_XMfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the ideal setup, the full finite-sum formula, all strict adjacent inequalities starting at five, and the quarter limit. The paper establishes the common rate in Theorem III.5(1) and Appendix B.1.a, poses decrease to one quarter in Conjecture III.7, and proves the limit in Theorem III.5(2) and Appendix B.1.b. The strict reading follows the archived Issue #16743. The comparisons and the limit apply where the real cast equals Eq. (III.9).",
+  "source_digest": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2",
+  "target_id": "proposition"
+}
