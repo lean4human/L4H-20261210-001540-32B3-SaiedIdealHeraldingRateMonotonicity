@@ -24,6 +24,30 @@
           "value": "严格递减至 $1/4$ 为所有 $n\\ge 5$ 的理想协议给出统一的期望输入光子数上界 $n/h_n(0)<4n$。"
         }
       },
+      "review": {
+        "boundary_cases": "The physical formula starts at n=3 and the adjacent inequalities start at n=5. The total definition at earlier indices has no effect on a limit at infinity.",
+        "correspondence": {
+          "conclusion": "The two conjuncts require strict decrease at every adjacent index from n=5 and convergence as n tends to infinity to one quarter.",
+          "correspondence": "The natural indices give the source terms where the paper uses the formula. The comparison premise and the eventual tail of the limit stay within that range.",
+          "definitions": "The real sequence is defined by casting the rational finite sum with the factors, natural exponents, and factorials specified in Eq. (III.9).",
+          "hypotheses": "The physical rate is for perfectly indistinguishable inputs and a first row with entries 1/sqrt(n) at each size n>2. Theorem III.5(1) identifies the common sequence.",
+          "reviewer": "site-review-Wsfmreum6fiBlxTdGdnUjfjlFikqa6qF8JFFP0_XMfY",
+          "scope": "The target formalizes Conjecture III.7 in the strict reading recorded for Issue #16743. The finer numerical asymptotic and finite-error bounds are separate questions.",
+          "source_statement": "Section III.B, p. 14 states Conjecture III.7 about the ideal sequence of Eq. (III.9) from n=5. Theorem III.5(2) gives the limit."
+        },
+        "dependencies": "The paper supplies Theorem III.5, Eq. (III.9), and the Appendix B.1.b limit attribution. The frozen target imports Mathlib and uses its arithmetic, sums, and filters.",
+        "domains": "The paper uses integer photon numbers n>2. Lean uses a natural index, rational arithmetic for the finite sum, and real values for the order and limit.",
+        "evidence": {
+          "audit_sha256": "523b1f81b06d49845fe78139f74f1fc8fa99755b0cb0ec9f21d69cfcb664fe1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "661522d88540d1dd83e87412732864b223aeb49c234796aac9ac9d452570f93c"
+        },
+        "nonvacuity": "There are admissible normalized Fourier matrices for every n>2, and the order premise includes all natural sizes beginning at five.",
+        "preparer": "site-publication-4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
+        "reviewer": "site-review-Wsfmreum6fiBlxTdGdnUjfjlFikqa6qF8JFFP0_XMfY",
+        "source_sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2",
+        "target_digest": "8582f35fd5de3d585649f14165dc659a55c767448a3e4f94da8b550235ad9df0"
+      },
       "source": {
         "authors": [
           "Jason Saied",
@@ -37,7 +61,7 @@
         "revision": "4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
         "sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8582f35fd5de3d585649f14165dc659a55c767448a3e4f94da8b550235ad9df0"
     }
   }
