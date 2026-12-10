@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001540-32B3-SaiedIdealHeraldingRateMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $h_n(0)$ be the ideal heralding probability of the $n$-photon distillation protocol, given for integers $n>2$ by Eq. (III.9) of the paper.\n\n$$h_n(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!}.$$\n\nProve that $h_{n+1}(0)<h_n(0)$ for every integer $n\\ge 5$ and that $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$.",
+          "title": "Saied–Marshall–Anand–Rieffel Conjecture III.7 on the ideal heralding rate",
+          "value": "Strict decrease to $1/4$ bounds the ideal expected input-photon cost uniformly by $n/h_n(0)<4n$ for all $n\\ge 5$."
+        },
+        "zh": {
+          "statement": "设 $h_n(0)$ 为 $n$ 光子蒸馏协议的理想预示成功率。对每个整数 $n>2$，论文公式 (III.9) 给出\n\n$$h_n(0)=\\left(-\\frac{1}{n}\\right)^{n-1}(n-1)!\\sum_{t=0}^{n-1}(n-t)\\frac{(-n)^t}{t!}.$$\n\n证明对每个整数 $n\\ge 5$ 都有 $h_{n+1}(0)<h_n(0)$，且 $\\lim_{n\\to\\infty}h_n(0)=\\frac{1}{4}$。",
+          "title": "Saied、Marshall、Anand 和 Rieffel 关于理想预示成功率的猜想 III.7",
+          "value": "严格递减至 $1/4$ 为所有 $n\\ge 5$ 的理想协议给出统一的期望输入光子数上界 $n/h_n(0)<4n$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason Saied",
+          "Jeffrey Marshall",
+          "Namit Anand",
+          "Eleanor G. Rieffel"
+        ],
+        "locator": "Section III.B, PDF p. 14, Conjecture III.7 and Theorem III.5, Eq. (III.9).",
+        "path": "README.md",
+        "prior_credit": "Saied, Marshall, Anand, and Rieffel posed Conjecture III.7. Their Theorem III.5(2) establishes the limit, adapting Vaclav Kotesovec’s argument in Appendix B.1.b. The fixed TrureTuring declaration proves the strict adjacent inequalities from n = 5 and the limit.",
+        "revision": "4ff4ada22f3cc72c4e5a07d5f34750ba0210815b",
+        "sha256": "0df80ca4b6a437019d84cedb426cc8623edd3f85aec93cc9803ec0ec64ee83b2"
+      },
+      "state": "preparing",
+      "target_digest": "8582f35fd5de3d585649f14165dc659a55c767448a3e4f94da8b550235ad9df0"
+    }
+  }
 }
